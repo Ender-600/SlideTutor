@@ -1,0 +1,12 @@
+{
+  "name": "@ai-tutor/shared",
+  "version": "0.1.0",
+  "main": "types.ts",
+  "types": "types.ts",
+  "files": [
+    "types.ts",
+    "step-schema.json",
+    "models.py"
+  ]
+}
+

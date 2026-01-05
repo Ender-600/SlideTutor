@@ -1,0 +1,81 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "StepScript",
+  "description": "AI Tutor Step Script schema - single source of truth",
+  "type": "object",
+  "required": ["deck_title", "slides"],
+  "properties": {
+    "deck_title": {
+      "type": "string"
+    },
+    "slides": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/SlideScript"
+      }
+    }
+  },
+  "definitions": {
+    "SlideScript": {
+      "type": "object",
+      "required": ["slide_index", "steps"],
+      "properties": {
+        "slide_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Step"
+          }
+        }
+      }
+    },
+    "Step": {
+      "type": "object",
+      "required": ["action"],
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": ["goto", "next", "prev", "highlight", "dim_except", "zoom_to", "clear_overlays", "speak", "ask", "wait_user"]
+        },
+        "slide": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Required for 'goto' action"
+        },
+        "target": {
+          "$ref": "#/definitions/Target",
+          "description": "Required for 'highlight', 'dim_except', 'zoom_to' actions"
+        },
+        "text": {
+          "type": "string",
+          "description": "Required for 'speak' action"
+        },
+        "question": {
+          "type": "string",
+          "description": "Required for 'ask' action"
+        }
+      }
+    },
+    "Target": {
+      "type": "object",
+      "required": ["bbox"],
+      "properties": {
+        "bbox": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "minItems": 4,
+          "maxItems": 4,
+          "description": "Normalized bounding box [x1, y1, x2, y2] in range [0,1]"
+        }
+      }
+    }
+  }
+}
+

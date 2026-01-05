@@ -1,0 +1,17 @@
+node_modules
+.next
+dist
+build
+.git
+.gitignore
+*.md
+.env
+.env.*
+__pycache__
+*.pyc
+.pytest_cache
+.mypy_cache
+.ruff_cache
+apps/api/storage
+*.log
+
